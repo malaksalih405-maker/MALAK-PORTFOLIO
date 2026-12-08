@@ -8,14 +8,19 @@ import {
   Database, 
   Code2, 
   Sparkles, 
+  Briefcase,
+  Palette,
   Globe2, 
   ArrowUpRight, 
 } from 'lucide-react';
+
+type ExperienceLevel = 'implemented' | 'familiar';
 
 interface TechItem {
   name: string;
   desc?: string;
   isCore?: boolean;
+  level: ExperienceLevel;
 }
 
 interface CategoryGroup {
@@ -47,12 +52,12 @@ const CATEGORIES: CategoryGroup[] = [
     subtitle: 'Core application logic & data querying',
     icon: Terminal,
     items: [
-      { name: 'Python', desc: 'Data handling, scripting & AI orchestration' },
-      { name: 'JavaScript', desc: 'Dynamic web applications' },
-      { name: 'TypeScript', desc: 'Strictly typed engineering', isCore: true },
-      { name: 'SQL', desc: 'Structured database querying' },
-      { name: 'HTML5', desc: 'Semantic web standards' },
-      { name: 'CSS3', desc: 'Modern responsive styling' },
+      { name: 'TypeScript', desc: 'Implemented across live React web products', isCore: true, level: 'implemented' },
+      { name: 'JavaScript', desc: 'Implemented in dynamic web applications', level: 'implemented' },
+      { name: 'SQL', desc: 'Implemented for structured database querying', level: 'implemented' },
+      { name: 'HTML5', desc: 'Implemented for semantic web structure', level: 'implemented' },
+      { name: 'CSS3', desc: 'Implemented for responsive visual styling', level: 'implemented' },
+      { name: 'Python', desc: 'Conceptual familiarity with scripting & AI workflows', level: 'familiar' },
     ],
   },
   {
@@ -62,20 +67,20 @@ const CATEGORIES: CategoryGroup[] = [
     subtitle: 'Intelligent systems, reasoning & retrieval',
     icon: Cpu,
     items: [
-      { name: 'Artificial Intelligence' },
-      { name: 'Generative AI', isCore: true },
-      { name: 'Large Language Models', isCore: true },
-      { name: 'Prompt Engineering' },
-      { name: 'AI Agents' },
-      { name: 'Conversational AI' },
-      { name: 'Retrieval-Augmented Generation (RAG)', isCore: true, desc: 'Grounded AI knowledge retrieval' },
-      { name: 'Semantic Search' },
-      { name: 'Vector Embeddings' },
-      { name: 'Intelligent Automation' },
-      { name: 'AI Workflow Design' },
-      { name: 'Predictive Analytics' },
-      { name: 'Machine Learning Fundamentals' },
-      { name: 'AI Solution Architecture' },
+      { name: 'Generative AI', desc: 'Implemented in NEXA & product prototypes', isCore: true, level: 'implemented' },
+      { name: 'Large Language Models', desc: 'Implemented via Gemini & prompt workflows', isCore: true, level: 'implemented' },
+      { name: 'Prompt Engineering', desc: 'Implemented for structured model outputs', level: 'implemented' },
+      { name: 'Retrieval-Augmented Generation (RAG)', isCore: true, desc: 'Implemented for grounded AI knowledge retrieval', level: 'implemented' },
+      { name: 'Semantic Search', desc: 'Implemented with vector similarity search', level: 'implemented' },
+      { name: 'Vector Embeddings', desc: 'Implemented via pgvector knowledge indexing', level: 'implemented' },
+      { name: 'Conversational AI', desc: 'Implemented in copilot & assistant interfaces', level: 'implemented' },
+      { name: 'Intelligent Automation', desc: 'Applied in operational workflow concepts', level: 'implemented' },
+      { name: 'AI Workflow Design', desc: 'Applied in product & system prototypes', level: 'implemented' },
+      { name: 'Predictive Analytics', desc: 'Applied in GSE energy stability interface', level: 'implemented' },
+      { name: 'Artificial Intelligence', desc: 'Academic & master’s foundation across AI theory', level: 'familiar' },
+      { name: 'AI Agents', desc: 'Conceptual familiarity with agentic patterns', level: 'familiar' },
+      { name: 'Machine Learning Fundamentals', desc: 'Academic foundation from MSc in AI', level: 'familiar' },
+      { name: 'AI Solution Architecture', desc: 'Conceptual familiarity with end-to-end system design', level: 'familiar' },
     ],
   },
   {
@@ -85,11 +90,11 @@ const CATEGORIES: CategoryGroup[] = [
     subtitle: 'Foundation models & developer workspaces',
     icon: Bot,
     items: [
-      { name: 'Gemini', isCore: true, desc: 'Generative AI & multimodal models' },
-      { name: 'Google AI Studio', isCore: true, desc: 'Prototyping & model prompting' },
-      { name: 'ChatGPT' },
-      { name: 'Claude' },
-      { name: 'Cursor' },
+      { name: 'Gemini', isCore: true, desc: 'Implemented for generative AI & multimodal workflows', level: 'implemented' },
+      { name: 'Google AI Studio', isCore: true, desc: 'Implemented for prototyping & model prompting', level: 'implemented' },
+      { name: 'ChatGPT', desc: 'Applied for research, ideation & workflow assistance', level: 'implemented' },
+      { name: 'Claude', desc: 'Applied for synthesis, coding & strategy support', level: 'implemented' },
+      { name: 'Cursor', desc: 'Applied in iterative software prototyping', level: 'implemented' },
     ],
   },
   {
@@ -99,16 +104,16 @@ const CATEGORIES: CategoryGroup[] = [
     subtitle: 'UI systems, client state & product craft',
     icon: Layout,
     items: [
-      { name: 'React', isCore: true, desc: 'Interactive product interfaces' },
-      { name: 'Vite' },
-      { name: 'REST APIs' },
-      { name: 'API Integration' },
-      { name: 'Responsive Web Development' },
-      { name: 'Dashboard Development' },
-      { name: 'UI/UX Prototyping' },
-      { name: 'Product Prototyping' },
-      { name: 'Product Thinking' },
-      { name: 'User Experience Design' },
+      { name: 'React', isCore: true, desc: 'Implemented across GSE, HealthScope AI & NEXA', level: 'implemented' },
+      { name: 'Vite', desc: 'Implemented for modern frontend bundling', level: 'implemented' },
+      { name: 'REST APIs', desc: 'Implemented for client-server integrations', level: 'implemented' },
+      { name: 'API Integration', desc: 'Implemented across AI & data services', level: 'implemented' },
+      { name: 'Responsive Web Development', desc: 'Implemented across mobile & desktop layouts', level: 'implemented' },
+      { name: 'Dashboard Development', desc: 'Implemented in GSE & NEXA interfaces', level: 'implemented' },
+      { name: 'UI/UX Prototyping', desc: 'Implemented from concept to interactive build', level: 'implemented' },
+      { name: 'Product Prototyping', desc: 'Implemented for rapid validation', level: 'implemented' },
+      { name: 'Product Thinking', desc: 'Applied across end-to-end product journeys', level: 'implemented' },
+      { name: 'User Experience Design', desc: 'Applied in user-centred product flows', level: 'implemented' },
     ],
   },
   {
@@ -118,14 +123,14 @@ const CATEGORIES: CategoryGroup[] = [
     subtitle: 'Persistence, vectors & business intelligence',
     icon: Database,
     items: [
-      { name: 'Supabase', isCore: true, desc: 'Database, authentication & storage' },
-      { name: 'PostgreSQL', isCore: true, desc: 'Relational data architecture' },
-      { name: 'pgvector', isCore: true, desc: 'Vector similarity search' },
-      { name: 'Database Design' },
-      { name: 'Data Analysis' },
-      { name: 'Data Visualisation' },
-      { name: 'Business Intelligence' },
-      { name: 'Operational Intelligence' },
+      { name: 'Supabase', isCore: true, desc: 'Implemented for database, auth & storage', level: 'implemented' },
+      { name: 'PostgreSQL', isCore: true, desc: 'Implemented for relational data architecture', level: 'implemented' },
+      { name: 'pgvector', isCore: true, desc: 'Implemented for vector similarity search', level: 'implemented' },
+      { name: 'Database Design', desc: 'Implemented for structured product schemas', level: 'implemented' },
+      { name: 'Data Visualisation', desc: 'Implemented in analytics & monitoring dashboards', level: 'implemented' },
+      { name: 'Data Analysis', desc: 'Conceptual & analytical familiarity', level: 'familiar' },
+      { name: 'Business Intelligence', desc: 'Conceptual familiarity with KPI & decision systems', level: 'familiar' },
+      { name: 'Operational Intelligence', desc: 'Conceptual familiarity with operational metrics', level: 'familiar' },
     ],
   },
   {
@@ -135,10 +140,10 @@ const CATEGORIES: CategoryGroup[] = [
     subtitle: 'Version control, environments & design',
     icon: Code2,
     items: [
-      { name: 'Git' },
-      { name: 'GitHub' },
-      { name: 'VS Code' },
-      { name: 'Figma' },
+      { name: 'Git', desc: 'Implemented for version control workflows', level: 'implemented' },
+      { name: 'GitHub', desc: 'Implemented for repository management', level: 'implemented' },
+      { name: 'VS Code', desc: 'Primary development environment', level: 'implemented' },
+      { name: 'Figma', desc: 'Applied for interface & visual exploration', level: 'implemented' },
     ],
   },
   {
@@ -148,15 +153,46 @@ const CATEGORIES: CategoryGroup[] = [
     subtitle: 'Visual generation & multimodal workflows',
     icon: Sparkles,
     items: [
-      { name: 'Midjourney' },
-      { name: 'Runway' },
-      { name: 'Stable Diffusion' },
+      { name: 'Midjourney', desc: 'Applied for visual concepts & creative direction', level: 'implemented' },
+      { name: 'Runway', desc: 'Conceptual & exploratory familiarity with AI video', level: 'familiar' },
+      { name: 'Stable Diffusion', desc: 'Conceptual familiarity with diffusion pipelines', level: 'familiar' },
+    ],
+  },
+  {
+    id: 'business-strategy',
+    num: '08',
+    title: 'BUSINESS & STRATEGY',
+    subtitle: 'Commercial thinking, ventures & transformation',
+    icon: Briefcase,
+    items: [
+      { name: 'Business Development', desc: 'Applied in opportunity identification & venture framing', level: 'implemented' },
+      { name: 'Product Strategy', desc: 'Applied across problem definition & positioning', level: 'implemented' },
+      { name: 'Digital Transformation', desc: 'Strategic familiarity with modernization & AI adoption', level: 'familiar' },
+      { name: 'Entrepreneurship', desc: 'Applied in venture concepts like HealthScope AI', level: 'implemented' },
+      { name: 'Business Research', desc: 'Applied in market, user & domain discovery', level: 'implemented' },
+      { name: 'Strategic Planning', desc: 'Applied in roadmap & initiative structuring', level: 'implemented' },
+    ],
+  },
+  {
+    id: 'marketing-creative',
+    num: '09',
+    title: 'MARKETING & CREATIVE',
+    subtitle: 'Brand identity, storytelling & visual craft',
+    icon: Palette,
+    items: [
+      { name: 'Brand Positioning', desc: 'Applied in VOID LAB & product identity work', level: 'implemented' },
+      { name: 'Creative Strategy', desc: 'Applied across multidisciplinary digital concepts', level: 'implemented' },
+      { name: 'Digital Content', desc: 'Applied in visual & product presentation', level: 'implemented' },
+      { name: 'Product Storytelling', desc: 'Applied in articulating product value & vision', level: 'implemented' },
+      { name: 'Visual Communication', desc: 'Applied across editorial interfaces & branding', level: 'implemented' },
+      { name: 'UI/UX Design', desc: 'Applied across web applications & prototypes', level: 'implemented' },
     ],
   },
 ];
 
 export const TechStackSection: React.FC = () => {
   const [activeTooltip, setActiveTooltip] = useState<string | null>(null);
+  const [levelFilter, setLevelFilter] = useState<'all' | ExperienceLevel>('all');
 
   return (
     <section
@@ -178,38 +214,38 @@ export const TechStackSection: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between border-b-2 border-neutral-800 pb-4 mb-14 sm:mb-16 gap-4">
           <div className="flex items-center gap-4">
             <span className="font-mono text-xs font-bold tracking-[0.3em] uppercase text-neutral-500">
-              05 // SECTION
+              04 // SECTION
             </span>
             <span className="h-3 w-px bg-neutral-700"></span>
             <h2 className="font-mono text-xs font-black tracking-[0.35em] uppercase text-white">
-              LANGUAGES &amp; TECHNOLOGIES
+              SKILLS &amp; CAPABILITIES
             </h2>
           </div>
           <div className="font-mono text-xs text-neutral-400 uppercase tracking-widest flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#ffd400] inline-block animate-pulse"></span>
-            TECH STACK / CAPABILITIES
+            TECHNOLOGY &bull; BUSINESS &bull; CREATIVE
           </div>
         </div>
 
         {/* Section Title & Intro */}
         <div className="mb-14 sm:mb-16 max-w-4xl">
           <p className="text-xs font-mono font-bold tracking-[0.25em] uppercase text-neutral-500 mb-3">
-            TECH STACK / CAPABILITIES
+            SKILLS &amp; CAPABILITIES
           </p>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight uppercase leading-[1.08] text-white mb-5">
-            Tools I use to turn ideas into working AI products.
+            Tools and capabilities to turn ideas into meaningful digital experiences.
           </h2>
           <p className="text-base sm:text-lg text-neutral-400 font-normal leading-relaxed">
-            From AI models and data systems to product interfaces and rapid prototyping.
+            From applied AI and product development to business strategy, brand positioning, and creative execution.
           </p>
         </div>
 
-        {/* Decorative Technology Ticker */}
+        {/* Decorative Technology & Capability Ticker */}
         <div className="mb-16 -mx-6 sm:-mx-12 lg:-mx-20 overflow-hidden py-3 border-y border-neutral-800/80 bg-[#14151a]">
           <div className="animate-marquee-slow flex items-center whitespace-nowrap font-mono text-xs font-bold tracking-[0.3em] uppercase text-neutral-400">
             {[
-              'GEMINI', 'PYTHON', 'REACT', 'TYPESCRIPT', 'SUPABASE', 'POSTGRESQL', 'PGVECTOR', 'RAG', 'GENERATIVE AI',
-              'GEMINI', 'PYTHON', 'REACT', 'TYPESCRIPT', 'SUPABASE', 'POSTGRESQL', 'PGVECTOR', 'RAG', 'GENERATIVE AI',
+              'DIGITAL INNOVATION', 'PRODUCT STRATEGY', 'GEMINI', 'REACT', 'TYPESCRIPT', 'SUPABASE', 'RAG', 'BRAND POSITIONING', 'UI/UX DESIGN',
+              'DIGITAL INNOVATION', 'PRODUCT STRATEGY', 'GEMINI', 'REACT', 'TYPESCRIPT', 'SUPABASE', 'RAG', 'BRAND POSITIONING', 'UI/UX DESIGN',
             ].map((tech, idx) => (
               <span key={idx} className="flex items-center gap-4 px-4">
                 <span className="hover:text-white transition-colors">{tech}</span>
@@ -227,11 +263,11 @@ export const TechStackSection: React.FC = () => {
             <div className="flex items-center gap-3">
               <span className="w-2 h-2 rounded-full bg-[#ffd400]"></span>
               <h3 className="font-mono text-xs font-black uppercase tracking-[0.25em] text-white">
-                CURRENT CORE STACK
+                PRACTICAL TECHNICAL STACK
               </h3>
             </div>
             <span className="font-mono text-[11px] text-neutral-500 uppercase tracking-wider">
-              PRIMARY ARCHITECTURE &bull; 2026
+              HANDS-ON IMPLEMENTATION &bull; 2026
             </span>
           </div>
 
@@ -273,28 +309,76 @@ export const TechStackSection: React.FC = () => {
         </div>
 
         {/* ======================================================== */}
-        {/* MODULAR CATEGORY MATRIX (01 - 07) */}
+        {/* MODULAR CATEGORY MATRIX (01 - 09) */}
         {/* ======================================================== */}
         <div className="space-y-10 sm:space-y-12 mb-20">
-          <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
-            <span className="font-mono text-xs font-bold tracking-[0.25em] uppercase text-neutral-400">
-              COMPLETE CAPABILITY BREAKDOWN
-            </span>
-            <span className="font-mono text-[11px] text-neutral-500 uppercase tracking-widest">
-              07 DOMAINS
-            </span>
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-neutral-800">
+            <div className="flex items-center gap-4">
+              <span className="font-mono text-xs font-bold tracking-[0.25em] uppercase text-neutral-400">
+                COMPLETE CAPABILITY BREAKDOWN
+              </span>
+              <span className="font-mono text-[11px] text-neutral-500 uppercase tracking-widest hidden sm:inline">
+                09 DOMAINS
+              </span>
+            </div>
+
+            {/* Experience Depth Legend & Interactive Filter */}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setLevelFilter('all')}
+                className={`px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider border transition-colors ${
+                  levelFilter === 'all'
+                    ? 'bg-white text-black border-white'
+                    : 'bg-[#151515] text-neutral-400 border-neutral-800 hover:border-neutral-600 hover:text-white'
+                }`}
+              >
+                ALL CAPABILITIES
+              </button>
+              <button
+                type="button"
+                onClick={() => setLevelFilter('implemented')}
+                className={`px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider border transition-colors flex items-center gap-1.5 ${
+                  levelFilter === 'implemented'
+                    ? 'bg-[#ffd400] text-black border-[#ffd400]'
+                    : 'bg-[#151515] text-neutral-300 border-neutral-800 hover:border-neutral-600 hover:text-white'
+                }`}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${levelFilter === 'implemented' ? 'bg-black' : 'bg-[#ffd400]'}`} />
+                <span>PRACTICAL EXPERIENCE</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setLevelFilter('familiar')}
+                className={`px-3 py-1.5 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider border transition-colors flex items-center gap-1.5 ${
+                  levelFilter === 'familiar'
+                    ? 'bg-neutral-200 text-black border-neutral-200'
+                    : 'bg-[#151515] text-neutral-400 border-neutral-800 hover:border-neutral-600 hover:text-white'
+                }`}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full border ${levelFilter === 'familiar' ? 'border-black' : 'border-neutral-400'}`} />
+                <span>CONCEPTUAL FAMILIARITY</span>
+              </button>
+            </div>
           </div>
 
           <div className="space-y-6">
             {CATEGORIES.map((category, catIdx) => {
               const IconComp = category.icon;
+              const visibleItems =
+                levelFilter === 'all'
+                  ? category.items
+                  : category.items.filter((item) => item.level === levelFilter);
+
+              if (visibleItems.length === 0) return null;
+
               return (
                 <motion.div
                   key={category.id}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: catIdx * 0.04 }}
+                  transition={{ duration: 0.45, delay: catIdx * 0.03 }}
                   className="bg-[#151515] border border-neutral-800/90 rounded-2xl p-6 sm:p-7 transition-all hover:border-neutral-700"
                 >
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
@@ -314,14 +398,15 @@ export const TechStackSection: React.FC = () => {
                         </p>
                       </div>
                       <div className="hidden lg:block pt-4 font-mono text-[10.5px] text-neutral-600 uppercase">
-                        {category.items.length} {category.items.length === 1 ? 'ITEM' : 'TECHNOLOGIES'}
+                        {visibleItems.length} {visibleItems.length === 1 ? 'CAPABILITY' : 'CAPABILITIES'}
                       </div>
                     </div>
 
-                    {/* Technology Items Column (Right) */}
+                    {/* Capability Items Column (Right) */}
                     <div className="lg:col-span-8 flex flex-wrap items-center gap-2.5 sm:gap-3 content-center">
-                      {category.items.map((item) => {
+                      {visibleItems.map((item) => {
                         const isHovered = activeTooltip === `${category.id}-${item.name}`;
+                        const isImplemented = item.level === 'implemented';
 
                         return (
                           <div
@@ -331,19 +416,24 @@ export const TechStackSection: React.FC = () => {
                             className="relative"
                           >
                             <div
-                              className={`px-3.5 py-2 rounded-xl font-mono text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 cursor-default flex items-center gap-1.5 border ${
-                                item.isCore
-                                  ? 'bg-[#20222b] text-white border-neutral-600 hover:border-white shadow-xs'
-                                  : 'bg-[#111216] text-neutral-300 border-neutral-800 hover:border-neutral-600 hover:text-white'
+                              className={`px-3.5 py-2 rounded-xl font-mono text-xs sm:text-sm font-semibold tracking-wide transition-all duration-200 cursor-default flex items-center gap-2 border ${
+                                isImplemented
+                                  ? 'bg-[#1f2129] text-white border-neutral-700 hover:border-white shadow-xs'
+                                  : 'bg-[#111216] text-neutral-400 border-neutral-800/90 hover:border-neutral-600 hover:text-neutral-200'
                               }`}
                             >
+                              <span
+                                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                  isImplemented
+                                    ? 'bg-[#ffd400]'
+                                    : 'border border-neutral-500'
+                                }`}
+                                title={isImplemented ? 'Practical Experience' : 'Conceptual Familiarity'}
+                              />
                               <span>{item.name}</span>
-                              <span className="text-[10px] text-neutral-500 transition-transform group-hover:translate-x-0.5">
-                                ↗
-                              </span>
                             </div>
 
-                            {/* Optional Tooltip Descriptor for important items */}
+                            {/* Tooltip Descriptor for Experience Level & Details */}
                             <AnimatePresence>
                               {isHovered && item.desc && (
                                 <motion.div
@@ -351,8 +441,11 @@ export const TechStackSection: React.FC = () => {
                                   animate={{ opacity: 1, y: 0, scale: 1 }}
                                   exit={{ opacity: 0, y: 4, scale: 0.95 }}
                                   transition={{ duration: 0.15 }}
-                                  className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 w-56 p-2.5 bg-black border border-neutral-700 rounded-lg text-xs font-sans text-neutral-300 shadow-2xl pointer-events-none text-center"
+                                  className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-30 w-60 p-2.5 bg-black border border-neutral-700 rounded-lg text-xs font-sans text-neutral-300 shadow-2xl pointer-events-none text-center"
                                 >
+                                  <div className="font-mono text-[9px] font-bold uppercase tracking-widest mb-1 text-[#ffd400]">
+                                    {isImplemented ? 'PRACTICAL EXPERIENCE' : 'CONCEPTUAL FAMILIARITY'}
+                                  </div>
                                   <div className="font-mono text-[10px] font-bold text-white uppercase mb-0.5">
                                     {item.name}
                                   </div>
@@ -376,7 +469,7 @@ export const TechStackSection: React.FC = () => {
         </div>
 
         {/* ======================================================== */}
-        {/* CATEGORY 08 — SPOKEN LANGUAGES */}
+        {/* CATEGORY 10 — SPOKEN LANGUAGES */}
         {/* ======================================================== */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -389,7 +482,7 @@ export const TechStackSection: React.FC = () => {
             <div className="flex items-center gap-2.5">
               <Globe2 className="w-4 h-4 text-neutral-400" />
               <span className="font-mono text-xs font-bold tracking-[0.25em] uppercase text-neutral-400">
-                CATEGORY 08 // SPOKEN LANGUAGES
+                CATEGORY 10 // SPOKEN LANGUAGES
               </span>
             </div>
             <span className="font-mono text-[11px] text-neutral-500 uppercase tracking-widest">
@@ -438,13 +531,13 @@ export const TechStackSection: React.FC = () => {
 
         {/* Section Footer Signoff & Next Section Link */}
         <div className="pt-8 border-t border-neutral-800 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-neutral-500 uppercase tracking-widest gap-4">
-          <span>MALAK SALIH &bull; ARCHITECTURE &amp; CAPABILITIES</span>
+          <span>MALAK SALIH &bull; SKILLS &amp; CAPABILITIES</span>
           
           <a
-            href="#connect"
+            href="#education"
             className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-neutral-700 bg-[#16181d] hover:bg-white hover:text-black text-neutral-200 text-[11px] font-mono tracking-widest uppercase backdrop-blur-md transition-all hover:scale-105 shadow-md group"
           >
-            <span>EXPLORE // CONNECT &amp; LINKS</span>
+            <span>EXPLORE // EDUCATION &amp; CERTIFICATIONS</span>
             <span className="text-xs group-hover:translate-y-0.5 transition-transform">&darr;</span>
           </a>
 

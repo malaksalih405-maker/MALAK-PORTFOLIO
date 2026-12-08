@@ -7,6 +7,7 @@ import { PortfolioCover } from './components/PortfolioCover';
 import { AboutSection } from './components/AboutSection';
 import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { TechStackSection } from './components/TechStackSection';
+import { EducationSection } from './components/EducationSection';
 import { ContactLinksSection } from './components/ContactLinksSection';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
@@ -26,12 +27,12 @@ export default function App() {
         <PortfolioCover 
           initialName="MALAK" 
           initialYear="2026" 
-          initialDiscipline="AI • TECHNOLOGY • PRODUCT" 
+          initialDiscipline="TECHNOLOGY • BUSINESS • CREATIVITY" 
         />
 
         {/* Editorial Text Marquee 1 */}
         <MarqueeBanner 
-          text="AI PRODUCT DEVELOPMENT • GENERATIVE AI • AI SYSTEMS • PRODUCT THINKING • INTELLIGENT AUTOMATION • MALAK SALIH • 2026 •"
+          text="DIGITAL INNOVATION • TECHNOLOGY & BUSINESS • PRODUCT DEVELOPMENT • APPLIED AI • CREATIVE STRATEGY • MALAK SALIH • 2026 •"
           theme="dark"
         />
 
@@ -41,12 +42,15 @@ export default function App() {
         {/* Section 03: Selected Work */}
         <SelectedWorkSection />
 
-        {/* Section 05: Languages & Technologies (Tech Stack) */}
+        {/* Section 04: Skills & Capabilities */}
         <TechStackSection />
+
+        {/* Section 05: Education & Certifications */}
+        <EducationSection />
 
         {/* Editorial Text Marquee 2 */}
         <MarqueeBanner 
-          text="LET’S BUILD SOMETHING INTELLIGENT • MALAK SALIH • APPLIED AI & SYSTEMS • 2026 •"
+          text="LET’S BUILD SOMETHING MEANINGFUL TOGETHER • MALAK SALIH • DIGITAL INNOVATION & STRATEGY • 2026 •"
           theme="dark"
         />
 

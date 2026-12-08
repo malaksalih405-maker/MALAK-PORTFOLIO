@@ -93,10 +93,10 @@ export const ContactLinksSection: React.FC = () => {
             GET IN TOUCH / COLLABORATION
           </p>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight uppercase leading-[1.08] text-black mb-4">
-            Let’s build something intelligent together.
+            Let’s build something meaningful together.
           </h2>
           <p className="text-base sm:text-lg text-neutral-700 font-normal leading-relaxed">
-            Open for AI product development, consulting, high-impact systems engineering and innovative collaborations.
+            Open to opportunities in technology, business, digital innovation, consulting, product development and creative strategy.
           </p>
         </div>
 
@@ -127,7 +127,7 @@ export const ContactLinksSection: React.FC = () => {
                 Work
               </h3>
               <p className="text-xs font-mono text-neutral-600 uppercase tracking-wider">
-                Explore AI products &amp; system architecture
+                Explore digital products, AI &amp; creative lab work
               </p>
             </div>
             <div className="pt-4 border-t border-neutral-200 flex items-center justify-between font-mono text-xs font-bold uppercase tracking-wider text-neutral-600 group-hover:text-black">
@@ -158,7 +158,7 @@ export const ContactLinksSection: React.FC = () => {
                 About
               </h3>
               <p className="text-xs font-mono text-neutral-600 uppercase tracking-wider">
-                Approach, capabilities &amp; professional story
+                Philosophy, capabilities &amp; multidisciplinary story
               </p>
             </div>
             <div className="pt-4 border-t border-neutral-200 flex items-center justify-between font-mono text-xs font-bold uppercase tracking-wider text-neutral-600 group-hover:text-black">
@@ -279,7 +279,7 @@ export const ContactLinksSection: React.FC = () => {
         <div className="pt-12 border-t-2 border-black flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-neutral-600 uppercase tracking-widest gap-4">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-black"></span>
-            <span>MALAK SALIH &bull; AI PRODUCT DEVELOPER</span>
+            <span>MALAK SALIH &bull; TECHNOLOGY &amp; DIGITAL INNOVATION</span>
           </div>
           <div>
             <span>DUBAI, UAE &bull; EDITION 2026</span>

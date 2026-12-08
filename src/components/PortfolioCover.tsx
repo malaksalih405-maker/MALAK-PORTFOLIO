@@ -10,7 +10,7 @@ interface PortfolioCoverProps {
 export const PortfolioCover: React.FC<PortfolioCoverProps> = ({
   initialName = 'MALAK',
   initialYear = '2026',
-  initialDiscipline = 'AI • TECHNOLOGY • PRODUCT',
+  initialDiscipline = 'TECHNOLOGY • BUSINESS • CREATIVITY',
 }) => {
   const name = initialName;
   const year = initialYear;
@@ -98,7 +98,7 @@ export const PortfolioCover: React.FC<PortfolioCoverProps> = ({
         </div>
 
         <div className="font-mono text-[11px] uppercase tracking-widest text-neutral-400 hidden sm:block">
-          AI PRODUCT DEVELOPER &bull; DUBAI, UAE
+          TECHNOLOGY &amp; DIGITAL INNOVATION &bull; DUBAI, UAE
         </div>
       </div>
 
@@ -613,7 +613,7 @@ export const PortfolioCover: React.FC<PortfolioCoverProps> = ({
       {/* Understated Animated Scroll Indicator at Bottom */}
       <div className="w-full max-w-6xl flex flex-col sm:flex-row items-center justify-between z-20 gap-4 pt-4 border-t border-white/10">
         <div className="text-[11px] font-mono text-neutral-400 uppercase tracking-widest flex items-center gap-2">
-          <span>MALAK SALIH &bull; AI SYSTEMS</span>
+          <span>MALAK SALIH &bull; DIGITAL INNOVATION</span>
         </div>
 
         <a

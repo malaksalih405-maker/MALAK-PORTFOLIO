@@ -32,7 +32,7 @@ export const AboutSection: React.FC = () => {
           </div>
           <div className="font-mono text-xs text-neutral-600 uppercase tracking-widest flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-black inline-block animate-pulse"></span>
-            MALAK SALIH &bull; AI PRODUCT DEVELOPER
+            MALAK SALIH &bull; TECHNOLOGY &amp; DIGITAL INNOVATION
           </div>
         </div>
 
@@ -48,7 +48,7 @@ export const AboutSection: React.FC = () => {
             CORE PHILOSOPHY
           </p>
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-black max-w-4xl uppercase">
-            I build AI products that turn complexity into something useful.
+            I turn complex ideas into meaningful digital experiences.
           </h1>
         </motion.div>
 
@@ -73,7 +73,7 @@ export const AboutSection: React.FC = () => {
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-neutral-200">
                 <img
                   src="https://res.cloudinary.com/dvelzy2i6/image/upload/v1787825889/Malak_-_image_1_inpavx.png"
-                  alt="Malak Salih — AI Product Developer"
+                  alt="Malak Salih — Technology & Digital Innovation"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center transition-all duration-500"
                 />
@@ -90,7 +90,7 @@ export const AboutSection: React.FC = () => {
 
               {/* Editorial Plate Beneath Photo */}
               <div className="mt-3 pt-3 border-t border-neutral-200 flex items-center justify-between font-mono text-[10px] uppercase text-neutral-600 tracking-wider">
-                <span className="font-bold text-black">AI PRODUCT DEVELOPER</span>
+                <span className="font-bold text-black">TECHNOLOGY &amp; DIGITAL INNOVATION</span>
                 <span>EDITION 2026</span>
               </div>
             </div>
@@ -98,11 +98,11 @@ export const AboutSection: React.FC = () => {
             {/* Positioning Pill Badges */}
             <div className="mt-6 flex flex-wrap gap-1.5">
               {[
-                'Applied Artificial Intelligence',
-                'Generative AI',
-                'AI Systems',
-                'Intelligent Automation',
-                'AI Product Development'
+                'Digital Innovation',
+                'Product Development',
+                'Business Strategy',
+                'Applied AI',
+                'Creative Technology'
               ].map((pill, i) => (
                 <span 
                   key={i}
@@ -128,17 +128,17 @@ export const AboutSection: React.FC = () => {
                 01 / MISSION &amp; CAPABILITIES
               </span>
               <p className="text-base sm:text-lg leading-relaxed text-neutral-800 font-normal">
-                I’m an <strong className="font-semibold text-black">AI Product Developer</strong> focused on turning ideas, complex problems and emerging technologies into practical AI powered products. My work combines <strong className="font-semibold text-black">generative AI, intelligent automation, product thinking and hands-on development</strong> to create systems that are useful, scalable and built for real-world applications.
+                I’m an <strong className="font-semibold text-black">Artificial Intelligence master’s graduate</strong> and multidisciplinary professional working at the intersection of <strong className="font-semibold text-black">technology, business and creativity</strong>. My work combines digital innovation, strategic thinking and hands-on development to transform ideas into practical solutions.
               </p>
             </div>
 
             {/* Narrative Block 2 */}
             <div className="border-l-2 border-neutral-400 pl-6 py-1">
               <span className="text-[11px] font-mono font-bold tracking-[0.2em] text-neutral-500 uppercase block mb-2">
-                02 / END-TO-END PRODUCT CRAFT
+                02 / END-TO-END PRODUCT DEVELOPMENT
               </span>
               <p className="text-base sm:text-lg leading-relaxed text-neutral-700 font-normal">
-                I enjoy working across the <strong className="font-semibold text-black">full product journey</strong> from defining the problem and designing the user experience to building prototypes, integrating AI capabilities and shaping how the final product should work.
+                I enjoy working across the <strong className="font-semibold text-black">full product journey</strong>, from identifying opportunities and defining business needs to designing user experiences, developing prototypes and integrating emerging technologies.
               </p>
             </div>
 
@@ -148,7 +148,7 @@ export const AboutSection: React.FC = () => {
                 03 / DOMAIN FOCUS &amp; IMPACT
               </span>
               <p className="text-base sm:text-lg leading-relaxed text-neutral-700 font-normal">
-                My projects span <strong className="font-semibold text-black">enterprise AI, infrastructure intelligence and healthcare technology</strong>, with a strong focus on creating products that make information easier to understand, decisions easier to make and workflows more intelligent.
+                My projects span <strong className="font-semibold text-black">enterprise technology, healthcare innovation, infrastructure intelligence and creative development</strong>. I’m passionate about building meaningful digital experiences that simplify complexity and create real-world value.
               </p>
             </div>
           </motion.div>
@@ -191,7 +191,7 @@ export const AboutSection: React.FC = () => {
                 </div>
               </div>
               <div className="mt-6 pt-4 border-t border-neutral-200 flex items-center justify-between text-[11px] font-mono text-neutral-500 uppercase tracking-wider">
-                <span>Timezone: GST (UTC+4)</span>
+                <span>Open to relocation</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-black animate-pulse"></span>
               </div>
             </div>
@@ -211,24 +211,28 @@ export const AboutSection: React.FC = () => {
                 <ul className="space-y-2.5 text-sm font-semibold text-neutral-800">
                   <li className="flex items-center gap-2.5">
                     <span className="w-1.5 h-1.5 bg-black shrink-0"></span>
-                    <span>AI Product Development</span>
+                    <span>Digital innovation</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="w-1.5 h-1.5 bg-black shrink-0"></span>
-                    <span>Generative AI</span>
+                    <span>Product development</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="w-1.5 h-1.5 bg-black shrink-0"></span>
-                    <span>AI Systems</span>
+                    <span>Business strategy</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="w-1.5 h-1.5 bg-black shrink-0"></span>
-                    <span>Intelligent Automation</span>
+                    <span>Applied AI</span>
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <span className="w-1.5 h-1.5 bg-black shrink-0"></span>
+                    <span>Creative technology</span>
                   </li>
                 </ul>
               </div>
               <div className="mt-6 pt-4 border-t border-neutral-200 text-[11px] font-mono text-neutral-500 uppercase tracking-wider">
-                Applied AI Engineering
+                Multidisciplinary Innovation
               </div>
             </div>
 
@@ -247,28 +251,28 @@ export const AboutSection: React.FC = () => {
                 <ul className="space-y-2 text-sm font-semibold text-neutral-800">
                   <li className="flex items-center gap-2.5">
                     <span className="w-1.5 h-1.5 bg-black shrink-0"></span>
-                    <span>Product Thinking</span>
+                    <span>Strategic thinking</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="w-1.5 h-1.5 bg-black shrink-0"></span>
-                    <span>Problem Solving</span>
+                    <span>Problem-solving</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="w-1.5 h-1.5 bg-black shrink-0"></span>
-                    <span>AI Integration</span>
+                    <span>User-centred design</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="w-1.5 h-1.5 bg-black shrink-0"></span>
-                    <span>Rapid Prototyping</span>
+                    <span>Rapid prototyping</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <span className="w-1.5 h-1.5 bg-black shrink-0"></span>
-                    <span>User-Centred Design</span>
+                    <span>Research</span>
                   </li>
                 </ul>
               </div>
               <div className="mt-6 pt-4 border-t border-neutral-200 text-[11px] font-mono text-neutral-500 uppercase tracking-wider">
-                Full-Lifecycle Execution
+                Strategy to Execution
               </div>
             </div>
 
@@ -277,7 +281,7 @@ export const AboutSection: React.FC = () => {
 
         {/* Bottom Section Signoff & Next Section Link */}
         <div className="mt-16 pt-8 border-t border-neutral-300 flex flex-col sm:flex-row items-center justify-between text-xs font-mono text-neutral-600 uppercase tracking-widest gap-4">
-          <span>MALAK SALIH &bull; AI PRODUCT DEVELOPMENT</span>
+          <span>MALAK SALIH &bull; TECHNOLOGY &amp; DIGITAL INNOVATION</span>
           
           <a
             href="#work"

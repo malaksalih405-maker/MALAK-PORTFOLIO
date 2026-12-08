@@ -11,7 +11,8 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { label: 'ABOUT', href: '#about', id: 'about' },
   { label: 'WORK', href: '#work', id: 'work' },
-  { label: 'TECH STACK', href: '#stack', id: 'stack' },
+  { label: 'SKILLS', href: '#stack', id: 'stack' },
+  { label: 'EDUCATION', href: '#education', id: 'education' },
   { label: 'CONNECT', href: '#connect', id: 'connect' },
 ];
 
@@ -25,7 +26,7 @@ export const Navbar: React.FC = () => {
       setScrolled(scrollY > 80);
 
       // Section spy
-      const sections = ['about', 'work', 'stack', 'connect'];
+      const sections = ['about', 'work', 'stack', 'education', 'connect'];
       const scrollPosition = scrollY + window.innerHeight * 0.35;
 
       for (const sectionId of sections) {
@@ -76,14 +77,14 @@ export const Navbar: React.FC = () => {
         </a>
 
         {/* Navigation Links */}
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-0.5 sm:gap-2">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
                 key={item.id}
                 href={item.href}
-                className={`relative px-2.5 sm:px-3.5 py-1.5 rounded-full font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
+                className={`relative px-2 sm:px-3.5 py-1.5 rounded-full font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-200 ${
                   isActive
                     ? 'text-[#111111] bg-white shadow-xs'
                     : 'text-neutral-300 hover:text-white hover:bg-white/10'
